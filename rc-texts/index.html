@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0A1628">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="RC Reviews">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <title>RC Reviews | Rooter Champion</title>
+  <style>
+    @font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/HTxwL3I-JCGChYJ8VI-L6OO_au7B4873z3bWuYMBYro.woff2") format("woff2")}
+    @font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/HTxwL3I-JCGChYJ8VI-L6OO_au7B46r2z3bWuYMBYro.woff2") format("woff2")}
+    @font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:800;font-display:swap;src:url("fonts/HTxwL3I-JCGChYJ8VI-L6OO_au7B47b1z3bWuYMBYro.woff2") format("woff2")}
+    @font-face{font-family:"DM Sans";font-style:normal;font-weight:400 600;font-display:swap;src:url("fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2") format("woff2")}
+    :root{--bg:#0A1628;--card:#142338;--line:rgba(83,166,220,.22);--blue:#53A6DC;--green:#81B752;--text:#EFF0F1;--muted:#B2D1E6}
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+    html,body{background:#000;color:var(--text);font-family:"DM Sans",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;min-height:100%}
+    body{display:flex;justify-content:center}
+    #app{width:100%;max-width:430px;min-height:100dvh;background:var(--bg);position:relative;
+      padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+    .screen{display:none;min-height:100dvh;flex-direction:column}
+    .screen.active{display:flex}
+    button{font-family:inherit;cursor:pointer}
+
+    /* PIN */
+    .login{flex:1;padding:36px 24px 28px;display:flex;flex-direction:column;align-items:center;text-align:center}
+    .login img.wordmark{height:38px;margin:8px 0 20px}
+    h1{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:30px;margin-bottom:6px}
+    .lede{color:var(--muted);font-size:14.5px;margin-bottom:22px}
+    .dots{display:flex;gap:14px;margin-bottom:16px}
+    .dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--blue)}
+    .dot.filled{background:var(--blue)}
+    .shake{animation:shake .35s}
+    @keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+    .pin-hint{font-size:13px;color:var(--muted);margin-bottom:18px;min-height:19px}
+    .pin-hint.error{color:#f0a0a0}
+    .pad{display:grid;grid-template-columns:repeat(3,76px);gap:14px 22px;justify-content:center}
+    .pad button{width:76px;height:76px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);
+      font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:32px}
+    .pad button:active{background:#1d3452}
+    .pad .ghost{background:transparent;border-color:transparent;font-size:16px;color:var(--muted)}
+    .pad .spacer{visibility:hidden}
+
+    /* main */
+    .topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 12px;border-bottom:1px solid var(--line);position:relative}
+    .topbar img{height:30px}
+    .topbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--blue),var(--green))}
+    .lock{display:flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:13px;font-weight:600}
+    .content{padding:20px 16px 28px;flex:1}
+    .content h1{font-size:30px;margin-bottom:4px}
+    .content .lede{margin-bottom:16px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+    label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:0 0 6px}
+    .field{margin-bottom:14px}
+    input{width:100%;height:52px;border-radius:12px;border:1px solid var(--line);background:#0E1B30;color:var(--text);font-family:inherit;font-size:17px;padding:0 14px;outline:none;-webkit-appearance:none;appearance:none}
+    input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(83,166,220,.25)}
+    input.bad{border-color:#e08a8a}
+    .err{color:#f0a0a0;font-size:12.5px;margin-top:5px;min-height:16px}
+    .send{width:100%;height:56px;border:0;border-radius:14px;background:var(--blue);color:#fff;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:21px;letter-spacing:.03em;box-shadow:0 8px 20px rgba(83,166,220,.28)}
+    .send:active{transform:scale(.98)}
+    .help{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px}
+    .toast{display:none;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:12px;margin-bottom:14px;background:rgba(129,183,82,.14);border:1px solid rgba(129,183,82,.45);color:var(--green);font-weight:600;font-size:14.5px}
+    .toast.show{display:flex}
+    .preview-title{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-family:"Barlow Condensed",sans-serif;font-weight:700;color:var(--green);margin-bottom:6px}
+    .preview{font-size:14px;color:#d7e6ef;line-height:1.5}
+    .recent-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+    .recent-head h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:19px}
+    .clear{background:none;border:0;color:var(--blue);font-size:13px;font-weight:600;padding:6px 0 6px 10px}
+    .recent-list{list-style:none}
+    .recent-list li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
+    .recent-list li:first-child{border-top:0}
+    .recent-list .t{color:var(--muted);font-size:13px;white-space:nowrap}
+    .empty{color:var(--muted);font-size:13.5px}
+    .policy{font-size:11.5px;color:rgba(178,209,230,.75);text-align:center;line-height:1.5;margin-top:6px}
+    .hidden{display:none!important}
+  </style>
+</head>
+<body>
+<div id="app">
+  <!-- PIN SCREEN -->
+  <section id="screen-pin" class="screen" aria-label="Enter PIN">
+    <div class="login">
+      <img class="wordmark" src="logo.png" alt="Rooter Champion">
+      <h1>Enter your PIN</h1>
+      <p class="lede">Private tool for Rooter Champion techs, Danny, and Bryan.</p>
+      <div class="dots" id="pin-dots" aria-hidden="true"></div>
+      <div class="pin-hint" id="pin-hint" role="status"></div>
+      <div class="pad" id="pad">
+        <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+        <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+        <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+        <button type="button" class="spacer" tabindex="-1" aria-hidden="true"></button><button type="button" data-k="0">0</button><button type="button" class="ghost" data-k="del" aria-label="Delete">Delete</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN SCREEN -->
+  <section id="screen-main" class="screen" aria-label="Send review text">
+    <div class="topbar">
+      <img src="logo.png" alt="Rooter Champion">
+      <button type="button" class="lock" id="lock-btn" aria-label="Lock app">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        Lock
+      </button>
+    </div>
+    <div class="content">
+      <h1>Send review text</h1>
+      <p class="lede">Enter the customer, tap send, and your Messages app opens with the text ready.</p>
+
+      <div class="toast" id="toast" role="status"><svg width="16" height="16" viewBox="0 0 12 12" fill="none"><path d="M2 6.2l2.4 2.4L10 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Opened Messages</div>
+
+      <form class="card" id="form" novalidate autocomplete="off">
+        <div class="field">
+          <label for="name">Customer name</label>
+          <input id="name" name="name" type="text" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Jane Doe" enterkeyhint="next">
+          <div class="err" id="name-err"></div>
+        </div>
+        <div class="field">
+          <label for="phone">Mobile phone</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="(555) 555-0123" maxlength="17" enterkeyhint="send">
+          <div class="err" id="phone-err"></div>
+        </div>
+        <button class="send" type="submit" id="send-btn">Send review text</button>
+        <p class="help">You review the text and tap Send in Messages. Nothing is sent automatically.</p>
+      </form>
+
+      <div class="card">
+        <p class="preview-title">Message preview</p>
+        <p class="preview" id="preview"></p>
+      </div>
+
+      <div class="card">
+        <div class="recent-head"><h2>Recent on this phone</h2><button type="button" class="clear" id="clear-btn">Clear</button></div>
+        <ul class="recent-list" id="recent"></ul>
+        <p class="empty" id="recent-empty">Nothing yet.</p>
+      </div>
+
+      <p class="policy">Ask every customer. Same message for everyone: no incentives and no asking for a particular rating.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  /* Client-side light protection only: anyone who views this page's source can see the PIN.
+     It keeps casual visitors out; it is not real security. Nothing sensitive is stored here. */
+  var PIN = '1215';
+  var UNLOCK_KEY = 'rcReviewsUnlocked';
+  var RECENT_KEY = 'rcReviewsRecent';
+  var MAX_RECENT = 25;
+  var BODY = function (first) {
+    return 'Hi ' + first + ", thanks for choosing Rooter Champion today! If you have a minute, we'd really appreciate an honest Google review: rooterchampion.net/review. Thank you!";
+  };
+
+  function $(s) { return document.querySelector(s); }
+  function store(op, k, v) { try { return op === 'get' ? localStorage.getItem(k) : op === 'set' ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) { return null; } }
+
+  /* ---------- pure helpers (also exposed for testing) ---------- */
+  function firstName(name) {
+    var w = String(name || '').trim().split(/\s+/)[0] || '';
+    return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+  }
+  function digits10(phone) {
+    var d = String(phone || '').replace(/\D/g, '');
+    if (d.length === 11 && d.charAt(0) === '1') d = d.slice(1);
+    return d.length === 10 ? d : null;
+  }
+  function formatPhone(raw) {
+    var d = String(raw || '').replace(/\D/g, '');
+    if (d.length > 10 && d.charAt(0) === '1') d = d.slice(1);
+    d = d.slice(0, 10);
+    if (d.length < 4) return d;
+    if (d.length < 7) return '(' + d.slice(0, 3) + ') ' + d.slice(3);
+    return '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6);
+  }
+  function isIOS(ua) { return /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && /Mobile/i.test(ua)); }
+  function buildSmsHref(ua, name, phone) {
+    var d = digits10(phone);
+    if (!d || !firstName(name)) return null;
+    var body = encodeURIComponent(BODY(firstName(name)));
+    var sep = isIOS(ua) ? '&' : '?';           /* iPhone: sms:+1NUMBER&body=  |  Android: sms:+1NUMBER?body= */
+    return 'sms:+1' + d + sep + 'body=' + body;
+  }
+  window.__rc = { buildSmsHref: buildSmsHref, firstName: firstName, digits10: digits10, formatPhone: formatPhone, BODY: BODY };
+
+  /* ---------- screens + PIN ---------- */
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(function (s) { s.classList.toggle('active', s.id === id); });
+  }
+  var entered = '';
+  var dots = $('#pin-dots'), hint = $('#pin-hint');
+  for (var i = 0; i < PIN.length; i++) { var s = document.createElement('span'); s.className = 'dot'; dots.appendChild(s); }
+  function paintDots() { Array.prototype.forEach.call(dots.children, function (d, i) { d.classList.toggle('filled', i < entered.length); }); }
+  function resetPin() { entered = ''; paintDots(); }
+  $('#pad').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-k]'); if (!b) return;
+    var k = b.dataset.k;
+    hint.textContent = ''; hint.classList.remove('error');
+    if (k === 'del') entered = entered.slice(0, -1);
+    else if (entered.length < PIN.length) entered += k;
+    paintDots();
+    if (entered.length === PIN.length) {
+      if (entered === PIN) { store('set', UNLOCK_KEY, '1'); resetPin(); enterMain(); }
+      else {
+        hint.textContent = 'Wrong PIN. Try again.'; hint.classList.add('error');
+        dots.classList.remove('shake'); void dots.offsetWidth; dots.classList.add('shake');
+        setTimeout(resetPin, 250);
+      }
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!$('#screen-pin').classList.contains('active')) return;
+    if (/^\d$/.test(e.key)) { var b = document.querySelector('#pad [data-k="' + e.key + '"]'); b && b.click(); }
+    else if (e.key === 'Backspace') { document.querySelector('#pad [data-k="del"]').click(); }
+  });
+  $('#lock-btn').addEventListener('click', function () { store('del', UNLOCK_KEY); resetPin(); show('screen-pin'); });
+
+  /* ---------- main screen ---------- */
+  var nameEl = $('#name'), phoneEl = $('#phone'), toast = $('#toast'), toastTimer;
+  function updatePreview() { $('#preview').textContent = BODY(firstName(nameEl.value) || '[First name]'); }
+  nameEl.addEventListener('input', function () { updatePreview(); nameEl.classList.remove('bad'); $('#name-err').textContent = ''; });
+  phoneEl.addEventListener('input', function () { phoneEl.value = formatPhone(phoneEl.value); phoneEl.classList.remove('bad'); $('#phone-err').textContent = ''; });
+
+  function loadRecent() { try { return JSON.parse(store('get', RECENT_KEY) || '[]') || []; } catch (e) { return []; } }
+  function fmtTime(ts) {
+    var d = new Date(ts), now = new Date();
+    var t = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    if (d.toDateString() === now.toDateString()) return 'Today ' + t;
+    return d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ' ' + t;
+  }
+  function renderRecent() {
+    var list = loadRecent(), ul = $('#recent');
+    ul.innerHTML = '';
+    list.forEach(function (r) {
+      var li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('span');
+      a.textContent = r.name; b.className = 't'; b.textContent = fmtTime(r.t);
+      li.appendChild(a); li.appendChild(b); ul.appendChild(li);
+    });
+    $('#recent-empty').classList.toggle('hidden', list.length > 0);
+    $('#clear-btn').classList.toggle('hidden', list.length === 0);
+  }
+  $('#clear-btn').addEventListener('click', function () { store('del', RECENT_KEY); renderRecent(); });
+
+  $('#form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = nameEl.value.trim(), ok = true;
+    if (!firstName(name)) { nameEl.classList.add('bad'); $('#name-err').textContent = 'Enter the customer\u2019s name.'; ok = false; }
+    if (!digits10(phoneEl.value)) { phoneEl.classList.add('bad'); $('#phone-err').textContent = 'Enter a 10-digit US phone number.'; ok = false; }
+    if (!ok) return;
+    var href = buildSmsHref(navigator.userAgent, name, phoneEl.value);
+    var rec = loadRecent(); rec.unshift({ name: name, t: Date.now() }); store('set', RECENT_KEY, JSON.stringify(rec.slice(0, MAX_RECENT)));
+    window.location.href = href;               /* opens the Messages app */
+    nameEl.value = ''; phoneEl.value = ''; updatePreview(); renderRecent();
+    toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 4000);
+  });
+
+  function enterMain() { updatePreview(); renderRecent(); show('screen-main'); }
+  if (store('get', UNLOCK_KEY) === '1') enterMain(); else show('screen-pin');
+
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
+})();
+</script>
+</body>
+</html>
