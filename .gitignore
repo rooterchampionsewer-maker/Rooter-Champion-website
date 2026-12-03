@@ -24,3 +24,6 @@ www.framer.com_domains__*.png
 # Logs
 *.log
 npm-debug.log*
+
+# Local deploy helper (contains server paths; not for the public repo)
+deploy.sh
