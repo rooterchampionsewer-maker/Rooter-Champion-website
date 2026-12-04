@@ -27,3 +27,7 @@ npm-debug.log*
 
 # Local deploy helper (contains server paths; not for the public repo)
 deploy.sh
+
+# Daily encrypted review queue, uploaded by the automation over FTP (not site source)
+rc-texts/queue.enc.json
+rc-texts/queue.json
