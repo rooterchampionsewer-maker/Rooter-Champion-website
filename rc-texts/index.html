@@ -18,7 +18,7 @@
     @font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/HTxwL3I-JCGChYJ8VI-L6OO_au7B46r2z3bWuYMBYro.woff2") format("woff2")}
     @font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:800;font-display:swap;src:url("fonts/HTxwL3I-JCGChYJ8VI-L6OO_au7B47b1z3bWuYMBYro.woff2") format("woff2")}
     @font-face{font-family:"DM Sans";font-style:normal;font-weight:400 600;font-display:swap;src:url("fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2") format("woff2")}
-    :root{--bg:#0A1628;--card:#142338;--line:rgba(83,166,220,.22);--blue:#53A6DC;--green:#81B752;--text:#EFF0F1;--muted:#B2D1E6}
+    :root{--bg:#0A1628;--card:#142338;--ink:#0E2033;--navy:#274A6A;--line:rgba(83,166,220,.22);--blue:#53A6DC;--green:#81B752;--text:#EFF0F1;--muted:#B2D1E6;--gold:#E8B03A}
     *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
     html,body{background:#000;color:var(--text);font-family:"DM Sans",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;min-height:100%}
     body{display:flex;justify-content:center}
@@ -47,14 +47,54 @@
     .pad .ghost{background:transparent;border-color:transparent;font-size:16px;color:var(--muted)}
     .pad .spacer{visibility:hidden}
 
-    /* main */
+    /* chrome */
     .topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 12px;border-bottom:1px solid var(--line);position:relative}
     .topbar img{height:30px}
     .topbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--blue),var(--green))}
+    .topbar-left{display:flex;align-items:center;gap:10px;min-width:0}
+    .back{display:flex;align-items:center;gap:4px;height:36px;padding:0 10px 0 6px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:13px;font-weight:600}
     .lock{display:flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:13px;font-weight:600}
-    .content{padding:20px 16px 28px;flex:1}
-    .content h1{font-size:30px;margin-bottom:4px}
-    .content .lede{margin-bottom:16px}
+    .content{padding:16px 16px 28px;flex:1}
+    .content h1{font-size:28px;margin-bottom:4px;line-height:1.05}
+    .content .lede{margin-bottom:12px}
+
+    .subnote{color:var(--muted);font-size:13px;margin-bottom:14px}
+    .count{color:var(--blue);font-weight:600}
+
+    .job-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 12px 12px;margin-bottom:10px}
+    .job-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+    .job-name{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px;line-height:1.1;margin-bottom:2px}
+    .job-meta{color:var(--muted);font-size:13.5px;line-height:1.35}
+    .job-phone{color:var(--text);font-size:14px;margin-top:4px;font-variant-numeric:tabular-nums}
+    .remove-btn{background:none;border:0;color:var(--muted);font-size:12.5px;font-weight:600;padding:4px 2px 4px 8px;white-space:nowrap;flex-shrink:0}
+    .remove-btn:active{color:var(--text)}
+    .send-green{width:100%;height:46px;margin-top:10px;border:0;border-radius:12px;background:var(--green);color:#0E2033;
+      font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:20px;letter-spacing:.04em;box-shadow:0 8px 18px rgba(129,183,82,.28)}
+    .send-green:active{transform:scale(.98)}
+
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin:18px 0 8px}
+    .section-head h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:18px}
+    .section-head .n{color:var(--muted);font-size:13px}
+
+    .sent-card{display:flex;align-items:center;gap:10px;background:rgba(129,183,82,.08);border:1px solid rgba(129,183,82,.28);
+      border-radius:14px;padding:10px 12px;margin-bottom:8px}
+    .sent-card .check{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:rgba(129,183,82,.2);color:var(--green);
+      display:flex;align-items:center;justify-content:center}
+    .sent-card .who{font-weight:600;font-size:14.5px;line-height:1.2}
+    .sent-card .what{color:var(--muted);font-size:12.5px;margin-top:1px}
+    .sent-card .when{margin-left:auto;color:var(--muted);font-size:12.5px;white-space:nowrap}
+
+    .removed-card{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);
+      border-radius:14px;padding:10px 12px;margin-bottom:8px;opacity:.72}
+    .removed-card .who{font-weight:600;font-size:14.5px}
+    .removed-card .what{color:var(--muted);font-size:12.5px}
+
+    .empty-queue{color:var(--muted);font-size:14px;text-align:center;padding:18px 8px;border:1px dashed var(--line);border-radius:14px;margin-bottom:10px}
+
+    .add-btn{width:100%;height:48px;margin-top:6px;border-radius:12px;border:1px dashed rgba(83,166,220,.45);
+      background:transparent;color:var(--blue);font-weight:600;font-size:15px}
+    .add-btn:active{background:rgba(83,166,220,.08)}
+
     .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
     label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:0 0 6px}
     .field{margin-bottom:14px}
@@ -77,8 +117,32 @@
     .recent-list li:first-child{border-top:0}
     .recent-list .t{color:var(--muted);font-size:13px;white-space:nowrap}
     .empty{color:var(--muted);font-size:13.5px}
-    .policy{font-size:11.5px;color:rgba(178,209,230,.75);text-align:center;line-height:1.5;margin-top:6px}
+    .policy{font-size:11.5px;color:rgba(178,209,230,.75);text-align:center;line-height:1.5;margin-top:14px}
     .hidden{display:none!important}
+    .top-actions{display:flex;gap:6px}
+    .top-actions .lock{padding:0 9px;gap:5px;font-size:12.5px}
+    .stale{color:var(--gold)}
+    .job-phone.no-phone{color:var(--gold);font-size:13.5px}
+    .phone-row{display:flex;gap:8px;margin-top:10px}
+    .phone-row .inline-phone{height:46px;font-size:16px;flex:1;min-width:0}
+    .phone-row .send-green{width:104px;margin-top:0;flex-shrink:0}
+    .inline-err{margin-top:4px;min-height:0}
+    .inline-err:empty{display:none}
+    .pass-form{width:100%;max-width:320px;text-align:left}
+    .pass-form .pin-hint{text-align:center;margin:10px 0 14px}
+    .back-pin{margin-top:18px}
+    .link-btn{background:none;border:0;color:var(--blue);font-size:13px;font-weight:600;padding:0 0 0 4px}
+
+    /* remove sheet */
+    .overlay{display:none;position:absolute;inset:0;background:rgba(8,14,24,.72);z-index:20;align-items:flex-end;justify-content:center}
+    .overlay.show{display:flex}
+    .sheet{width:100%;background:#122033;border:1px solid var(--line);border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+    .sheet h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px;margin-bottom:4px}
+    .sheet .who{color:var(--muted);font-size:14px;margin-bottom:12px}
+    .sheet .note{font-size:12.5px;color:rgba(178,209,230,.85);line-height:1.45;margin:0 0 14px;padding:10px 12px;border-radius:12px;background:rgba(83,166,220,.08);border:1px solid var(--line)}
+    .reason{width:100%;height:48px;margin-bottom:8px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:600;font-size:15.5px}
+    .reason:active{background:#1d3452}
+    .sheet .cancel{width:100%;height:44px;margin-top:4px;border:0;background:transparent;color:var(--muted);font-weight:600;font-size:15px}
   </style>
 </head>
 <body>
@@ -100,18 +164,82 @@
     </div>
   </section>
 
-  <!-- MAIN SCREEN -->
-  <section id="screen-main" class="screen" aria-label="Send review text">
+  <!-- APP PASSWORD SCREEN -->
+  <section id="screen-pass" class="screen" aria-label="Enter app password">
+    <div class="login">
+      <img class="wordmark" src="logo.png" alt="Rooter Champion">
+      <h1>Enter app password</h1>
+      <p class="lede">The customer list is locked. Type the app password once and this phone remembers it.</p>
+      <form id="pass-form" class="pass-form" novalidate autocomplete="off">
+        <div id="pass-field"><input id="app-pass" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="App password" aria-label="App password" enterkeyhint="go"></div>
+        <div class="pin-hint" id="pass-hint" role="alert"></div>
+        <button class="send" type="submit" id="pass-btn">Unlock list</button>
+      </form>
+      <button type="button" class="clear back-pin" id="pass-back">Back to PIN</button>
+    </div>
+  </section>
+
+  <!-- QUEUE SCREEN -->
+  <section id="screen-queue" class="screen" aria-label="Today's customers">
     <div class="topbar">
       <img src="logo.png" alt="Rooter Champion">
+      <div class="top-actions">
+      <button type="button" class="lock" id="forget-btn" aria-label="Forget app password on this phone">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M16 7l3 3"/></svg>
+        Forget password
+      </button>
       <button type="button" class="lock" id="lock-btn" aria-label="Lock app">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        Lock
+      </button>
+      </div>
+    </div>
+    <div class="content">
+      <div class="toast" id="toast-queue" role="status"></div>
+      <h1 id="queue-title">Paid jobs to ask</h1>
+      <p class="subnote" id="queue-note"></p>
+      <div id="to-ask"></div>
+      <p class="empty-queue hidden" id="queue-empty">You're all caught up. No one left to ask today.</p>
+      <div id="sent-wrap" class="hidden">
+        <div class="section-head"><h2>Sent</h2><span class="n" id="sent-count"></span></div>
+        <div id="sent-list"></div>
+      </div>
+      <div id="removed-wrap" class="hidden">
+        <div class="section-head"><h2>Removed</h2><span class="n" id="removed-count"></span></div>
+        <div id="removed-list"></div>
+      </div>
+      <button type="button" class="add-btn" id="add-btn">+ Add customer manually</button>
+      <p class="policy">Ask every customer. Same message for everyone: no incentives and no asking for a particular rating.</p>
+    </div>
+    <div class="overlay" id="remove-overlay" role="dialog" aria-modal="true" aria-labelledby="remove-title">
+      <div class="sheet">
+        <h2 id="remove-title">Remove from today's list</h2>
+        <p class="who" id="remove-who"></p>
+        <p class="note">Ask every customer. Don't remove someone just because you think they might leave a poor review. Use this only for a wrong number or a duplicate.</p>
+        <button type="button" class="reason" data-reason="Wrong number">Wrong number</button>
+        <button type="button" class="reason" data-reason="Duplicate">Duplicate</button>
+        <button type="button" class="cancel" id="remove-cancel">Cancel</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANUAL ADD SCREEN -->
+  <section id="screen-manual" class="screen" aria-label="Add customer manually">
+    <div class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="back" id="back-btn" aria-label="Back to today's customers">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          Today
+        </button>
+      </div>
+      <button type="button" class="lock" id="lock-btn-manual" aria-label="Lock app">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
         Lock
       </button>
     </div>
     <div class="content">
-      <h1>Send review text</h1>
-      <p class="lede">Enter the customer, tap send, and your Messages app opens with the text ready.</p>
+      <h1>Add customer manually</h1>
+      <p class="lede">For anyone who isn't on today's list. Tap send, and your Messages app opens with the text ready.</p>
 
       <div class="toast" id="toast" role="status"><svg width="16" height="16" viewBox="0 0 12 12" fill="none"><path d="M2 6.2l2.4 2.4L10 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Opened Messages</div>
 
@@ -154,6 +282,7 @@
   var PIN = '1215';
   var UNLOCK_KEY = 'rcReviewsUnlocked';
   var RECENT_KEY = 'rcReviewsRecent';
+  var STATE_KEY = 'rcReviewsQueueState';
   var MAX_RECENT = 25;
   var BODY = function (first) {
     return 'Hi ' + first + ", thanks for choosing Rooter Champion today! If you have a minute, we'd really appreciate an honest Google review: rooterchampion.net/review. Thank you!";
@@ -188,7 +317,19 @@
     var sep = isIOS(ua) ? '&' : '?';           /* iPhone: sms:+1NUMBER&body=  |  Android: sms:+1NUMBER?body= */
     return 'sms:+1' + d + sep + 'body=' + body;
   }
-  window.__rc = { buildSmsHref: buildSmsHref, firstName: firstName, digits10: digits10, formatPhone: formatPhone, BODY: BODY };
+  function dateLabel(iso) {
+    var d = new Date(iso + 'T12:00:00');
+    if (isNaN(d.getTime())) return iso || '';
+    var s = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'America/Los_Angeles' });
+    return s.replace(',', '');
+  }
+  function openSms(href) {
+    if (!href) return;
+    window.__rcLastSms = href;                 /* test hook */
+    if (window.__rcMockPreventNav) return;     /* screenshot / preview hook only */
+    window.location.href = href;
+  }
+  window.__rc = { buildSmsHref: buildSmsHref, firstName: firstName, digits10: digits10, formatPhone: formatPhone, BODY: BODY, dateLabel: dateLabel };
 
   /* ---------- screens + PIN ---------- */
   function show(id) {
@@ -220,9 +361,300 @@
     if (/^\d$/.test(e.key)) { var b = document.querySelector('#pad [data-k="' + e.key + '"]'); b && b.click(); }
     else if (e.key === 'Backspace') { document.querySelector('#pad [data-k="del"]').click(); }
   });
-  $('#lock-btn').addEventListener('click', function () { store('del', UNLOCK_KEY); resetPin(); show('screen-pin'); });
+  function lockApp() { store('del', UNLOCK_KEY); resetPin(); closeSheet(); clearQueueView(); $('#app-pass').value = ''; show('screen-pin'); }
+  $('#lock-btn').addEventListener('click', lockApp);
+  $('#lock-btn-manual').addEventListener('click', lockApp);
 
-  /* ---------- main screen ---------- */
+  /* ---------- queue data + state ---------- */
+  var PASS_KEY = 'rcReviewsAppPassword';   /* app password, remembered on this device only */
+  var queueData = { updated: '', customers: [] };
+  var DAY = 86400000;
+
+  function defaultState() { return { sent: {}, removed: {}, phones: {}, manual: [] }; }
+  function pruneMap(m, maxAge, now, pick) {
+    Object.keys(m || {}).forEach(function (k) { var t = pick(m[k]); if (!t || now - t > maxAge) delete m[k]; });
+  }
+  function loadState() {
+    try {
+      var s = JSON.parse(store('get', STATE_KEY) || 'null');
+      if (!s || typeof s !== 'object') return defaultState();
+      s.sent = s.sent || {}; s.removed = s.removed || {}; s.phones = s.phones || {}; s.manual = s.manual || [];
+      /* customers only stay on the list 7 days, so forget old marks after 21 days */
+      var now = Date.now();
+      pruneMap(s.sent, 21 * DAY, now, function (v) { return v; });
+      pruneMap(s.removed, 21 * DAY, now, function (v) { return v && v.t; });
+      pruneMap(s.phones, 21 * DAY, now, function (v) { return v && v.t; });
+      s.manual = s.manual.filter(function (m) { return m && now - m.t < 2 * DAY; });
+      return s;
+    } catch (e) { return defaultState(); }
+  }
+  function saveState(state) { store('set', STATE_KEY, JSON.stringify(state)); }
+  function statusOf(id, state) {
+    if (state.sent[id]) return 'sent';
+    if (state.removed[id]) return 'removed';
+    return 'ask';
+  }
+  function phoneFor(c, state) {
+    if (digits10(c.phone)) return digits10(c.phone);
+    var o = state.phones[c.id];
+    return o && digits10(o.p) ? digits10(o.p) : '';
+  }
+
+  function checkSvg() {
+    return '<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6.2l2.4 2.4L10 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+  function laDay(ts) { return new Date(ts).toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' }); }
+  function clockTime(ts) {
+    return new Date(ts).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles' });
+  }
+  function stamp(ts) {   /* "6:00 PM" if today, else "Dec 3 6:00 PM" */
+    if (laDay(ts) === laDay(Date.now())) return clockTime(ts);
+    return new Date(ts).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/Los_Angeles' }) + ' ' + clockTime(ts);
+  }
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function renderQueue() {
+    var state = loadState();
+    var today = laDay(Date.now());
+    var ask = [], sent = [], removed = [];
+    (queueData.customers || []).forEach(function (c) {
+      var st = statusOf(c.id, state);
+      if (st === 'sent') sent.push({ c: c, t: state.sent[c.id] });
+      else if (st === 'removed') removed.push({ c: c, info: state.removed[c.id] });
+      else ask.push(c);
+    });
+    (state.manual || []).forEach(function (m) {
+      sent.push({ c: { id: m.id, first_name: m.name }, t: m.t, manual: true });
+    });
+    sent.sort(function (a, b) { return (b.t || 0) - (a.t || 0); });
+
+    $('#queue-title').textContent = 'Paid jobs to ask \u00b7 ' + dateLabel(today);
+    var note = '';
+    if (queueData.updatedTs) {
+      note = 'Updated ' + stamp(queueData.updatedTs) + ' from Joist';
+      if (ask.length) note = escapeHtml(note) + '  \u00b7  <span class="count">' + ask.length + ' left to ask</span>';
+      else note = escapeHtml(note);
+      if (Date.now() - queueData.updatedTs > 36 * 3600 * 1000) note += '<br><span class="stale">This list hasn\u2019t updated in a while, so newer jobs may be missing.</span>';
+    }
+    $('#queue-note').innerHTML = note;
+
+    var askEl = $('#to-ask');
+    askEl.innerHTML = '';
+    ask.forEach(function (c) {
+      var phone = phoneFor(c, state);
+      var card = document.createElement('div');
+      card.className = 'job-card';
+      card.setAttribute('data-id', c.id);
+      card.innerHTML =
+        '<div class="job-top">' +
+          '<div>' +
+            '<div class="job-name"></div>' +
+            '<div class="job-meta"></div>' +
+            '<div class="job-phone"></div>' +
+          '</div>' +
+          '<button type="button" class="remove-btn">Remove</button>' +
+        '</div>' +
+        (phone
+          ? '<button type="button" class="send-green">Send</button>'
+          : '<div class="phone-row"><input class="inline-phone" type="tel" inputmode="tel" autocomplete="off" placeholder="(555) 555-0123" maxlength="17" aria-label="Mobile phone"><button type="button" class="send-green">Send</button></div><div class="err inline-err" role="alert"></div>');
+      var meta = [c.city, c.job_type];
+      if (c.paid_date && c.paid_date !== today) meta.push('Paid ' + dateLabel(c.paid_date));
+      card.querySelector('.job-name').textContent = firstName(c.first_name);
+      card.querySelector('.job-meta').textContent = meta.filter(Boolean).join(' \u00b7 ');
+      var ph = card.querySelector('.job-phone');
+      if (phone) {
+        ph.textContent = formatPhone(phone);
+        card.querySelector('.send-green').addEventListener('click', function () { sendCustomer(c, phone); });
+      } else {
+        ph.textContent = 'No phone yet \u2014 add it in Joist';
+        ph.className = 'job-phone no-phone';
+        var inp = card.querySelector('.inline-phone'), err = card.querySelector('.inline-err');
+        inp.addEventListener('input', function () { inp.value = formatPhone(inp.value); inp.classList.remove('bad'); err.textContent = ''; });
+        card.querySelector('.send-green').addEventListener('click', function () {
+          var d = digits10(inp.value);
+          if (!d) { inp.classList.add('bad'); err.textContent = 'Enter a 10-digit US phone number.'; return; }
+          sendCustomer(c, d, true);
+        });
+      }
+      card.querySelector('.remove-btn').addEventListener('click', function () { openSheet(c, phone); });
+      askEl.appendChild(card);
+    });
+    $('#queue-empty').classList.toggle('hidden', ask.length > 0 || !queueData.updatedTs);
+
+    var sentWrap = $('#sent-wrap'), sentList = $('#sent-list');
+    sentList.innerHTML = '';
+    sent.forEach(function (item) {
+      var row = document.createElement('div');
+      row.className = 'sent-card';
+      row.innerHTML = '<div class="check">' + checkSvg() + '</div><div><div class="who"></div><div class="what"></div></div><div class="when"></div>';
+      row.querySelector('.who').textContent = firstName(item.c.first_name);
+      row.querySelector('.what').textContent = item.manual ? 'Added manually \u00b7 opened Messages' : 'Opened Messages';
+      row.querySelector('.when').textContent = stamp(item.t);
+      sentList.appendChild(row);
+    });
+    $('#sent-count').textContent = sent.length ? (sent.length + (sent.length === 1 ? ' customer' : ' customers')) : '';
+    sentWrap.classList.toggle('hidden', sent.length === 0);
+
+    var remWrap = $('#removed-wrap'), remList = $('#removed-list');
+    remList.innerHTML = '';
+    removed.forEach(function (item) {
+      var row = document.createElement('div');
+      row.className = 'removed-card';
+      row.innerHTML = '<div><div class="who"></div><div class="what"></div></div>';
+      row.querySelector('.who').textContent = firstName(item.c.first_name);
+      row.querySelector('.what').textContent = item.info && item.info.reason ? item.info.reason : 'Removed';
+      remList.appendChild(row);
+    });
+    $('#removed-count').textContent = removed.length ? String(removed.length) : '';
+    remWrap.classList.toggle('hidden', removed.length === 0);
+  }
+
+  function clearQueueView() {
+    queueData = { updated: '', customers: [] };
+    $('#to-ask').innerHTML = ''; $('#sent-list').innerHTML = ''; $('#removed-list').innerHTML = '';
+    $('#sent-wrap').classList.add('hidden'); $('#removed-wrap').classList.add('hidden');
+    $('#queue-empty').classList.add('hidden'); $('#queue-note').textContent = '';
+  }
+
+  function sendCustomer(c, phone, typedPhone) {
+    var href = buildSmsHref(navigator.userAgent, c.first_name, phone);
+    if (!href) return;
+    var state = loadState();
+    var t = Date.now();
+    if (typedPhone) state.phones[c.id] = { p: phone, t: t };
+    state.sent[c.id] = t;
+    saveState(state);
+    var rec = loadRecent(); rec.unshift({ name: firstName(c.first_name), t: t }); store('set', RECENT_KEY, JSON.stringify(rec.slice(0, MAX_RECENT)));
+    renderQueue();
+    renderRecent();
+    showQueueToast('Opened Messages');
+    openSms(href);
+  }
+
+  var queueToastTimer;
+  function showQueueToast(msg) {
+    var el = $('#toast-queue');
+    el.innerHTML = checkSvg() + ' ' + escapeHtml(msg);
+    el.classList.add('show');
+    clearTimeout(queueToastTimer);
+    queueToastTimer = setTimeout(function () { el.classList.remove('show'); }, 4000);
+  }
+
+  /* remove sheet */
+  var pendingRemove = null;
+  function openSheet(c, phone) {
+    pendingRemove = c;
+    $('#remove-who').textContent = firstName(c.first_name) + (phone ? ' \u00b7 ' + formatPhone(phone) : '');
+    $('#remove-overlay').classList.add('show');
+  }
+  function closeSheet() {
+    pendingRemove = null;
+    $('#remove-overlay').classList.remove('show');
+  }
+  $('#remove-cancel').addEventListener('click', closeSheet);
+  $('#remove-overlay').addEventListener('click', function (e) { if (e.target === $('#remove-overlay')) closeSheet(); });
+  document.querySelectorAll('#remove-overlay .reason').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (!pendingRemove) return;
+      var state = loadState();
+      state.removed[pendingRemove.id] = { reason: btn.getAttribute('data-reason'), t: Date.now() };
+      saveState(state);
+      closeSheet();
+      renderQueue();
+    });
+  });
+
+  /* ---------- encrypted list: fetch + decrypt (AES-256-GCM, key = PBKDF2-SHA256 of the app password) ---------- */
+  var MIN_ITER = 310000;
+  function b64d(s) {
+    var b = atob(s), u = new Uint8Array(b.length);
+    for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+    return u;
+  }
+  function fetchEnvelope() {
+    return fetch('queue.enc.json?ts=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+      if (r.status === 404) { var e = new Error('missing'); e.code = 'missing'; throw e; }
+      if (!r.ok) { var e2 = new Error('http'); e2.code = 'network'; throw e2; }
+      return r.json();
+    }, function () { var e = new Error('net'); e.code = 'network'; throw e; });
+  }
+  function decryptEnvelope(env, pass) {
+    if (!(window.crypto && crypto.subtle)) { var e = new Error('nocrypto'); e.code = 'nocrypto'; return Promise.reject(e); }
+    if (!env || env.v !== 1 || !env.salt || !env.iv || !env.ct || !(env.iter >= MIN_ITER) || !env.updated) {
+      var e2 = new Error('format'); e2.code = 'format'; return Promise.reject(e2);
+    }
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveKey']).then(function (km) {
+      return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64d(env.salt), iterations: env.iter, hash: 'SHA-256' },
+        km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    }).then(function (key) {
+      return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(env.iv), additionalData: enc.encode('rc-queue-v1|' + env.updated) }, key, b64d(env.ct));
+    }).then(function (pt) {
+      return JSON.parse(new TextDecoder().decode(pt));
+    }, function () { var e3 = new Error('badpass'); e3.code = 'badpass'; throw e3; });
+  }
+  function applyPayload(env, payload) {
+    queueData = { updated: env.updated, updatedTs: Date.parse(env.updated) || 0, customers: (payload && payload.customers) || [] };
+    renderQueue();
+  }
+  function listError(e) {
+    if (e.code === 'missing') return 'No customer list has been posted yet. The first one arrives this evening.';
+    if (e.code === 'nocrypto') return 'This browser can\u2019t unlock the list. Open the app from rooterchampion.net over https.';
+    if (e.code === 'format') return 'The customer list file looks wrong. Tell Bryan.';
+    return 'Could not load the customer list. Check your connection and try again.';
+  }
+
+  var passBusy = false;
+  function showPass(msg, isError) {
+    $('#app-pass').value = '';
+    var h = $('#pass-hint'); h.textContent = msg || ''; h.classList.toggle('error', !!isError);
+    show('screen-pass');
+    setTimeout(function () { $('#app-pass').focus(); }, 60);
+  }
+  function loadQueue() {
+    var pass = store('get', PASS_KEY);
+    if (!pass) { showPass('', false); return Promise.resolve(); }
+    show('screen-queue');
+    $('#queue-note').textContent = 'Unlocking\u2026';
+    var env;
+    return fetchEnvelope().then(function (j) { env = j; return decryptEnvelope(env, pass); }).then(function (payload) {
+      applyPayload(env, payload);
+    }).catch(function (e) {
+      if (e.code === 'badpass') { store('del', PASS_KEY); clearQueueView(); showPass('The saved app password no longer works. Enter the new one.', true); return; }
+      $('#queue-note').innerHTML = '<span class="stale">' + escapeHtml(listError(e)) + '</span> <button type="button" class="link-btn" id="retry-btn">Try again</button>';
+      var rb = $('#retry-btn'); if (rb) rb.addEventListener('click', loadQueue);
+    });
+  }
+  $('#pass-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (passBusy) return;
+    var pass = $('#app-pass').value.trim(), hint = $('#pass-hint'), btn = $('#pass-btn');
+    if (!pass) { hint.textContent = 'Enter the app password.'; hint.classList.add('error'); return; }
+    passBusy = true; btn.disabled = true; btn.textContent = 'Checking\u2026'; hint.textContent = ''; hint.classList.remove('error');
+    var env;
+    fetchEnvelope().then(function (j) { env = j; return decryptEnvelope(env, pass); }).then(function (payload) {
+      store('set', PASS_KEY, pass);
+      $('#app-pass').value = '';
+      show('screen-queue');
+      applyPayload(env, payload);
+    }).catch(function (err) {
+      hint.textContent = err.code === 'badpass' ? 'Wrong app password. Check it and try again.' : listError(err);
+      hint.classList.add('error');
+      var f = $('#pass-field'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
+    }).then(function () { passBusy = false; btn.disabled = false; btn.textContent = 'Unlock list'; });
+  });
+  $('#pass-back').addEventListener('click', lockApp);
+  $('#forget-btn').addEventListener('click', function () {
+    if (!window.confirm('Forget the app password on this phone? You will need to type it again.')) return;
+    store('del', PASS_KEY); clearQueueView(); closeSheet();
+    showPass('Password forgotten on this phone.', false);
+  });
+
+  /* ---------- manual form ---------- */
   var nameEl = $('#name'), phoneEl = $('#phone'), toast = $('#toast'), toastTimer;
   function updatePreview() { $('#preview').textContent = BODY(firstName(nameEl.value) || '[First name]'); }
   nameEl.addEventListener('input', function () { updatePreview(); nameEl.classList.remove('bad'); $('#name-err').textContent = ''; });
@@ -255,13 +687,27 @@
     if (!digits10(phoneEl.value)) { phoneEl.classList.add('bad'); $('#phone-err').textContent = 'Enter a 10-digit US phone number.'; ok = false; }
     if (!ok) return;
     var href = buildSmsHref(navigator.userAgent, name, phoneEl.value);
-    var rec = loadRecent(); rec.unshift({ name: name, t: Date.now() }); store('set', RECENT_KEY, JSON.stringify(rec.slice(0, MAX_RECENT)));
-    window.location.href = href;               /* opens the Messages app */
-    nameEl.value = ''; phoneEl.value = ''; updatePreview(); renderRecent();
+    var t = Date.now();
+    var rec = loadRecent(); rec.unshift({ name: name, t: t }); store('set', RECENT_KEY, JSON.stringify(rec.slice(0, MAX_RECENT)));
+    var state = loadState();
+    state.manual = state.manual || [];
+    state.manual.unshift({ id: 'manual-' + t, name: firstName(name), t: t });
+    saveState(state);
+    nameEl.value = ''; phoneEl.value = ''; updatePreview(); renderRecent(); renderQueue();
     toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 4000);
+    openSms(href);
   });
 
-  function enterMain() { updatePreview(); renderRecent(); show('screen-main'); }
+  $('#add-btn').addEventListener('click', function () {
+    updatePreview(); renderRecent(); show('screen-manual');
+    setTimeout(function () { nameEl.focus(); }, 50);
+  });
+  $('#back-btn').addEventListener('click', function () { renderQueue(); show('screen-queue'); });
+
+  function enterMain() {
+    updatePreview(); renderRecent();
+    loadQueue();
+  }
   if (store('get', UNLOCK_KEY) === '1') enterMain(); else show('screen-pin');
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {

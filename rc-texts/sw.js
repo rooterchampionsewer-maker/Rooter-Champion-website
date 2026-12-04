@@ -1,5 +1,6 @@
-/* RC Reviews service worker. Scope: /rc-texts/ only. Offline shell; nothing is sent anywhere. */
-const CACHE = 'rc-reviews-v1';
+/* RC Reviews service worker. Scope: /rc-texts/ only. Offline shell; nothing is sent anywhere.
+   queue.enc.json (the encrypted daily customer list) is NEVER cached here: it always goes straight to the network. */
+const CACHE = 'rc-reviews-v2';
 const SHELL = [
   './', 'index.html', 'manifest.json', 'logo.png', 'icon-180.png', 'icon-192.png', 'icon-512.png',
   'fonts/HTxwL3I-JCGChYJ8VI-L6OO_au7B4873z3bWuYMBYro.woff2',
@@ -16,9 +17,11 @@ self.addEventListener('activate', function (e) {
   }).then(function () { return self.clients.claim(); }));
 });
 self.addEventListener('fetch', function (e) {
-  var req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
-  /* network first (so edits show up), cache fallback when offline */
+  var req = e.request, url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== self.location.origin) return;
+  /* customer list: not handled by the service worker at all (no caching, no offline copy) */
+  if (/queue(\.enc)?\.json$/.test(url.pathname)) return;
+  /* network first so app updates show up, cache fallback when offline */
   e.respondWith(
     fetch(req).then(function (res) {
       var copy = res.clone();

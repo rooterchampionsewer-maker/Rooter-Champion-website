@@ -1,0 +1,6 @@
+# Optional hardening: never let browsers/CDN cache the encrypted daily list.
+<IfModule mod_headers.c>
+  <FilesMatch "^queue\.enc\.json$">
+    Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+  </FilesMatch>
+</IfModule>
