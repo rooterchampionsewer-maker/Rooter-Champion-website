@@ -284,6 +284,10 @@ footer{background:var(--rc-deep)!important;border-color:rgba(39,74,106,.4)!impor
 .rc-prose h2,.rc-faq summary{color:var(--rc-text)}
 .rc-prose p,.rc-faq details p{color:var(--rc-muted)}
 .rc-prose ol li::before{background:var(--rc-navy);color:var(--rc-text)}
+/* Business-info callout kept a light #EAF2F8 panel from the pre-dark-theme design,
+   so the light heading/body colours above landed on a near-white box (1.0:1 contrast).
+   Give it the same dark card treatment as .rc-card. Beats Tailwind's bg-[#EAF2F8] on specificity. */
+.rc-prose .bg-\[\#EAF2F8\]{background:var(--rc-card);border:1px solid var(--rc-line)}
 .rc-faq details{border-color:var(--rc-line)}
 .rc-card{background:var(--rc-card);color:var(--rc-text);border:1px solid var(--rc-line)}
 .rc-card:hover{background:#16293c;border-color:var(--rc-blue)}
