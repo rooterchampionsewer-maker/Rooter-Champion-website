@@ -34,6 +34,7 @@
   var PHONE = attr("phone", "714-305-9263");
   var JOBBER = { drain: attr("jobber-drain", "https://clienthub.getjobber.com/hubs/9310cea7-0032-44c9-a612-cafd8cc04a3f/public/requests/5263835/new"), camera: attr("jobber-camera", "https://clienthub.getjobber.com/hubs/9310cea7-0032-44c9-a612-cafd8cc04a3f/public/requests/1204571/new"), request: attr("jobber-request", "https://clienthub.getjobber.com/hubs/9310cea7-0032-44c9-a612-cafd8cc04a3f/public/requests/1204571/new") };
   var LABEL = attr("label", "Book now");
+  var PROMO = attr("promo", "on") !== "off";   // data-promo="off" hides the $55 offer on this page (button still books)
   var SIDE = attr("side", "right") === "left" ? "left" : "right";
   var BOTTOM = +attr("bottom", 20), BOTTOM_M = +attr("bottom-mobile", BOTTOM);
   var AVOID = attr("avoid", "auto") !== "off", Z = +attr("z", 60);
@@ -178,7 +179,7 @@ function rcChecker(root, o) {
   }, true);
 
   root.innerHTML = "<style>" + CSS.replace(/__SIDE__/g, SIDE).replace(/__B__/g, BOTTOM + "px").replace(/__BM__/g, BOTTOM_M + "px") + "</style>" +
-    '<button type="button" class="fab" aria-haspopup="dialog" aria-expanded="false"><img class="fab-b" src="' + BASE + '/app/rc-55.png" alt="" width="50" height="50"><span class="fab-i">' + ICON.chat + '</span><span class="fab-t">' + LABEL + "</span></button>" +
+    '<button type="button" class="fab" aria-haspopup="dialog" aria-expanded="false">' + (PROMO ? '<img class="fab-b" src="' + BASE + '/app/rc-55.png" alt="" width="50" height="50">' : "") + '<span class="fab-i">' + ICON.chat + '</span><span class="fab-t">' + LABEL + "</span></button>" +
     '<div class="tz" role="dialog" aria-label="$55 drain cleaning special" hidden><div class="tz-h"><button type="button" class="tz-x" aria-label="Close">&times;</button><img src="' + BASE + '/app/rc-55.png" alt="$55 Drain Cleaning with camera inspection" width="112" height="112"><div class="tz-t"><b>$55</b> Drain Cleaning</div><div class="tz-s">Camera inspection included</div></div><div class="tz-line"></div><div class="tz-a"><button type="button" class="tz-bk">Book now</button><a class="tz-cl" href="tel:7143059263">' + ICON.phone + ' Call</a></div></div>' +
     '<div class="ov" hidden></div>' +
     '<div class="pn" role="dialog" aria-modal="true" aria-label="Rooter Champion help and booking" hidden>' +
@@ -255,7 +256,7 @@ function rcChecker(root, o) {
   }
   function tzPlace() { tz.style.bottom = (parseInt(fab.style.bottom, 10) || BOTTOM) + (matchMedia("(max-width:639px)").matches ? 70 : 76) + "px"; }
   function tzShow() {
-    if (tzShown || tzOff() || !pn.hidden) return;
+    if (!PROMO || tzShown || tzOff() || !pn.hidden) return;
     if (siteQuoteOpen()) { setTimeout(tzShow, 1000); return; }
     tzShown = true; tzPlace(); tz.hidden = false;
     requestAnimationFrame(function () { requestAnimationFrame(function () { tz.classList.add("o"); }); });
