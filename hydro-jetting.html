@@ -193,28 +193,6 @@
     }
   </script>
   <link rel="stylesheet" href="styles.css?v=3">
-  <style>
-    /* Hide the nav drop shadow on this page — it creates a visible dark band over the flat hero bg */
-    nav#main-nav { box-shadow: none !important; }
-    /* Hero $55 badges: tilt + brand-green glow + gentle float */
-    .hero-badge { filter: drop-shadow(0 8px 24px rgba(129,183,82,0.35)); }
-    @keyframes hero-badge-float-left {
-      0%, 100% { transform: translateY(-50%) rotate(-8deg); }
-      50%      { transform: translateY(calc(-50% - 10px)) rotate(-8deg); }
-    }
-    @keyframes hero-badge-float-right {
-      0%, 100% { transform: translateY(-50%) rotate(8deg); }
-      50%      { transform: translateY(calc(-50% - 10px)) rotate(8deg); }
-    }
-    .hero-badge-left  { animation: hero-badge-float-left  5s ease-in-out infinite; }
-    .hero-badge-right { animation: hero-badge-float-right 5s ease-in-out infinite; animation-delay: -2.5s; }
-    @media (prefers-reduced-motion: reduce) {
-      .hero-badge-left,
-      .hero-badge-right { animation: none; }
-      .hero-badge-left  { transform: translateY(-50%) rotate(-8deg); }
-      .hero-badge-right { transform: translateY(-50%) rotate(8deg); }
-    }
-  </style>
 <style>
 .rc-areas a{color:#53A6DC;font-weight:600;text-decoration:underline;text-underline-offset:3px;transition:color .2s}
 .rc-areas a:hover{color:#81B752}
@@ -309,19 +287,35 @@
   <!-- MAIN CONTENT — single card wrapping everything -->
   <div class="relative z-10 mx-0 mt-0 mb-0 rounded-none overflow-hidden">
 
-  <section class="bg-[#0A1220] relative overflow-hidden pt-28 pb-24 lg:pb-32 min-h-[80svh] lg:min-h-[70vh] flex items-stretch lg:items-start">
-    <div class="absolute inset-0 hero-grid pointer-events-none" style="opacity:0.18"></div>
-    <img src="brand_assets/thefiftyfivelogo.png" alt="$55 drain cleaning special" class="hero-badge hero-badge-left hidden lg:block absolute left-24 top-[40%] w-28 xl:w-36 pointer-events-none select-none">
-    <img src="brand_assets/thefiftyfivelogo.png" alt="$55 drain cleaning special" class="hero-badge hero-badge-right hidden lg:block absolute right-24 top-[40%] w-28 xl:w-36 pointer-events-none select-none">
-    <div class="w-full max-w-5xl mx-auto px-5 sm:px-6 lg:px-8 text-center relative z-10">
-      <h1 class="font-heading font-black text-white mb-5" style="font-size:clamp(2.75rem,6.5vw,5rem);letter-spacing:-0.02em;line-height:1.05">HYDRO JETTING<br>FOR SEWER &amp;<br><span class="text-[#53A6DC]">DRAIN LINES</span></h1>
-      <img src="brand_assets/thefiftyfivelogo.png" alt="$55 drain cleaning special" class="lg:hidden block mx-auto w-36 py-5 pointer-events-none select-none">
-      <p class="font-body text-[#EFF0F1]/70 text-base lg:text-xl max-w-3xl mx-auto mb-6 lg:mb-8" style="line-height:1.7">Hydro jetting uses high-pressure water to scour grease, scale, sludge and roots from the inside of your pipes. Rooter Champion provides hydro jetting in La Habra, Fullerton, La Mirada, Whittier and nearby cities.</p>
-      <div class="flex flex-col sm:flex-row gap-3 justify-center">
-        <a href="tel:7143059263" class="inline-flex items-center justify-center gap-2 bg-[#81B752] hover:bg-[#81B752]/80 text-white font-heading font-bold text-sm tracking-widest uppercase px-6 py-3.5 rounded-lg shadow-[0_4px_20px_rgba(129,183,82,0.4)]"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg> Call 714-305-9263</a>
-        <a href="contact.html" class="inline-flex items-center justify-center gap-2 border-2 border-[#53A6DC]/50 hover:bg-[#53A6DC]/10 text-[#53A6DC] font-heading font-bold text-sm tracking-widest uppercase px-6 py-3.5 rounded-lg">Request Service</a>
+  <section class="relative flex items-start lg:items-center overflow-hidden min-h-[85vh] lg:min-h-[90vh]" style="background:#0A1220">
+    <div class="absolute inset-0 z-0">
+      <img src="brand_assets/HYDROEDITS-6.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover" style="opacity:0.4">
+      <div class="absolute inset-0" style="background:linear-gradient(to right, rgba(10,18,32,0.95) 0%, rgba(10,18,32,0.85) 30%, rgba(10,18,32,0.5) 60%, rgba(10,18,32,0.2) 100%)"></div>
+      <div class="absolute inset-0 hero-grid pointer-events-none" style="opacity:0.18"></div>
+    </div>
+    <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20">
+      <div class="anim-fade-up pl-2 lg:pl-0" style="animation-delay:0.35s">
+        <h1 class="font-heading font-black leading-none text-white mb-6" style="font-size:clamp(2.5rem,6vw,4.5rem);letter-spacing:-0.02em">
+          HYDRO JETTING<br>FOR SEWER &amp;<br>
+          <span class="text-[#53A6DC]">DRAIN LINES</span>
+        </h1>
       </div>
-      <p class="rc-areas font-body text-[#EFF0F1]/80 text-base lg:text-lg font-semibold text-center mt-6"><a href="financing.html">Zero interest financing available* &rarr;</a></p></div></section>
+      <!-- Description + buttons: normal flow on mobile (3-line headline needs the room), matching drain-cleaning on desktop -->
+      <div class="anim-fade-up" style="animation-delay:0.50s">
+        <p class="font-body text-[#EFF0F1]/75 text-lg lg:text-xl max-w-2xl mb-8 lg:mb-10" style="line-height:1.75">
+          Hydro jetting uses high-pressure water to scour grease, scale, sludge and roots from the inside of your pipes. Rooter Champion provides hydro jetting in La Habra, Fullerton, La Mirada, Whittier and nearby cities.
+        </p>
+      </div>
+      <div class="anim-fade-up flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4" style="animation-delay:0.65s">
+        <a href="tel:7143059263" class="glass-btn w-full sm:w-auto justify-center sm:justify-start">
+          <svg class="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
+          Call 714-305-9263
+        </a>
+        <a href="contact.html" class="glass-btn w-full sm:w-auto justify-center sm:justify-start">Request Service</a>
+      </div>
+      <p class="rc-areas anim-fade-up font-body text-[#EFF0F1]/80 text-base lg:text-lg font-semibold mt-6" style="animation-delay:0.75s"><a href="financing.html">Zero interest financing available* &rarr;</a></p>
+    </div>
+  </section>
 
 <section class="bg-[#010000] py-12 lg:py-20 site-grid-dark relative overflow-hidden"><div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 relative z-10">
   <div class="text-center mb-10 lg:mb-14"><div class="text-[#81B752] font-heading font-semibold text-xs tracking-widest uppercase mb-3">How It Works</div>
